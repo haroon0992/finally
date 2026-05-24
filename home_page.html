@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SimRacing Hub — What is Sim Racing?</title>
+  
+  <style>
+    /* =========================================
+       CSS VARIABLES & RESET (black gold theme)
+       ========================================= */
+    :root {
+      --bg-main: #050508;
+      --bg-secondary: #0d0e12;
+      --card-bg: #0d0e12;
+      --card-border: #1c1d24;
+      --accent-gold: #e2b857; /* Premium gold color */
+      --accent-gold-hover: #f3cf7a;
+      --text-main: #ffffff;
+      --text-muted: #a0a5b5;
+      --mono: 'Courier New', Courier, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Segoe UI', Georgia, serif; /* custom elegant font */
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0 0 15px 0;
+      line-height: 1.2;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    p {
+      margin: 0 0 20px 0;
+      color: #ffffff !important; /* white colored text*/
+      font-size: 1.05rem;
+      opacity: 0.9;
+    }
+
+    a {
+      color: var(--accent-gold);
+      text-decoration: none;
+    }
+
+    /* =========================================
+       floating pill navigation
+       ========================================= */
+    .nav-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+      z-index: 2000;
+    }
+
+    #main-nav {
+      width: 100%;
+      max-width: 1300px;
+      height: 65px;
+      background: rgba(13, 14, 18, 0.75); /* Dark background */
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 50px; /* Pill shape */
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 30px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 1.5px;
+    }
+
+    .nav-logo span {
+      color: var(--accent-gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links li a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+
+    .nav-links li a:hover {
+      color: var(--accent-gold);
+    }
+
+    .nav-links li a.active {
+      color: var(--accent-gold);
+    }
+
+    
+
+    .nav-auth {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: #fff;
+    }
+
+    /* =========================================
+       hero section 
+       ========================================= */
+    .hero {
+      min-height: 100vh;
+      padding: 160px 40px 80px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      /* Applies image as the background with a dark gradient overlay */
+      background: linear-gradient(to right, rgba(5, 5, 8, 0.95) 30%, rgba(5, 5, 8, 0.4) 60%, rgba(5, 5, 8, 0.85) 100%), 
+                  url('media/porsche.jpg') center center/cover no-repeat;
+      background-color: #050508;
+    }
+    .hero-content {
+      max-width: 680px;
+      width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: left; 
+    }
+    
+    @media (min-width: 1200px) {
+      .hero-content {
+        max-width: 1200px;
+        padding-right: 500px; /* Pushes contentt away from the car visual area */
+      }
+    }
+
+    .hero-eyebrow {
+      color: var(--accent-gold);
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      font-size: 0.85rem;
+      border-bottom: 1px solid rgba(226, 184, 87, 0.2);
+      display: inline-block;
+      padding-bottom: 4px;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin-bottom: 30px;
+      color: #ffffff;
+      font-family: Georgia, serif;
+    }
+
+    .hero h1 span {
+      color: var(--accent-gold);
+      font-style: italic;
+    }
+
+    .hero-sub-text {
+      margin-bottom: 40px;
+    }
+
+    .hero-sub-text p {
+      margin-bottom: 18px;
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: flex-start;
+      margin-bottom: 30px;
+    }
+
+    .btn-primary, .btn-secondary {
+      padding: 14px 30px;
+      font-size: 0.95rem;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      border: none;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent-gold);
+      color: #000000;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-gold-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+
+
+    /* =========================================
+       secondary content section
+       ========================================= */
+    .section {
+      padding: 90px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      color: var(--accent-gold);
+      font-weight: bold;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      font-family: Georgia, serif;
+    }
+
+    .section-title span {
+      color: var(--accent-gold);
+    }
+
+    .section-sub {
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin-bottom: 50px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--card-border);
+      margin: 20px auto;
+      max-width: 1200px;
+    }
+
+    .divider-gold {
+      background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+      opacity: 0.3;
+    }
+
+    /* =====================================
+       cards and the grids
+       ========================================= */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 35px;
+      border-radius: 14px;
+      border: 1px solid var(--card-border);
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      height: 100%;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-gold);
+      box-shadow: 0 10px 30px rgba(226, 184, 87, 0.05);
+    }
+
+    .card h3 {
+      font-family: Georgia, serif;
+      font-size: 1.4rem;
+      margin-bottom: 15px;
+    }
+
+    .card-icon {
+      font-size: 2.2rem;
+      display: block;
+      margin-bottom: 20px;
+    }
+
+
+
+    /* ===================================
+       Responsive mobile elemetn adjustments
+       ========================================= */
+    @media (max-width: 900px) {
+      .nav-container {
+    padding: 10px;
+  }
+  #main-nav {
+    border-radius: 25px;
+    padding: 0 20px;
+    height: 60px;
+  }
+
+  /* Hamburger Toggle */
+  .nav-toggle {
+    display: flex;
+  }
+
+  /* Dropdown Menu */
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 10px;
+    width: calc(100% - 20px);
+    background: #0d0e12;
+    border: 1px solid var(--card-border);
+    flex-direction: column;
+    padding: 25px;
+    text-align: center;
+    gap: 20px;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+  }
+  .nav-links.show {
+    display: flex;
+  }
+
+  /* Hide Desktop Auth */
+  .nav-auth {
+    display: none;
+  }
+
+  /* Hero Adjustments */
+  .hero {
+    padding: 120px 20px 60px;
+    background: linear-gradient(to bottom, rgba(5, 5, 8, 0.95) 40%, rgba(5, 5, 8, 0.6) 70%, rgba(5, 5, 8, 0.95) 100%), 
+                url('media/porsche.jpg') center center/cover no-repeat !important;
+  }
+  .hero h1 {
+    font-size: 2.6rem;
+  }
+  .two-col {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+  </style>
+</head>
+<body>
+
+<!-- TOP FLOATING PILL NAVIGATION  -->
+<div class="nav-container">
+  <nav id="main-nav">
+    <a href="home_page.html" class="nav-logo">
+      <span>SIMRACING</span> HUB
+    </a>
+    
+    <ul class="nav-links" id="nav-menu">
+      <li><a href="games.html">Games</a></li>
+      <li><a href="sim-equipment.html">Sim Equipment</a></li>
+      <li><a href="track-driving.html">Track Driving</a></li>
+      <li><a href="drifting.html">Drifting</a></li>
+    </ul>
+    
+    <div class="nav-auth"></div>
+    
+    <button class="nav-toggle" id="mobile-menu-btn" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+</div>
+
+<!-- Hero section with background image -->
+<section class="hero">
+  <div class="hero-content">
+    
+    <h1>What is Sim Racing?</h1>
+    
+    <div class="hero-sub-text">
+      <p>Imagine stepping into the cockpit of a high-performance race car, feeling the adrenaline rush as you navigate hairpin turns and battle for position—all from the comfort of a simulator. That’s the magic of Sim Racing.</p>
+      <p>But what is sim racing, exactly? Also known as virtual racing or simulation racing, it is an e-sport that allows anyone to experience the thrill of motorsport through highly realistic driving simulators.</p>
+      <p>Over the past decade, the history of sim racing has seen an incredible growth, thanks to advances in technology and the rise of competitive online racing.</p>
+      <p>From arcade-style games to full-fledged virtual reality simulators, today’s setups offer an experience so immersive that even professional drivers use them for training.</p>
+      <p>And the best part? You don’t need to be a pro racer to get started!</p>
+    </div>
+    
+    <div class="hero-buttons">
+      <a href="track-driving.html"><button class="btn-primary">Start Free Training</button></a>
+    </div>
+    
+    </div>
+</section>
+
+<!-- Explore feature section -->
+<section class="section">
+  <div class="section-label">Explore</div>
+  <h2 class="section-title">Everything You <span>Need to Win</span></h2>
+  <p class="section-sub">This platform covers all the fundamentals for starting — from simracing equipment guide to basic driving techniques</p>
+
+  <div class="card-grid">
+    <a href="games.html" style="text-decoration:none;">
+      <div class="card">
+        <span class="card-icon">🏎️</span>
+        <h3>What Is Sim Racing?</h3>
+        <p>Understand the hobby and why millions of drivers worldwide are making the switch from couch gaming to full cockpit builds.</p>
+        <div style="margin-top:20px; color:var(--accent-gold); font-family:var(--mono); font-size:12px; letter-spacing:2px;">LEARN MORE →</div>
+      </div>
+    </a>
+    
+    <a href="sim-equipment.html" style="text-decoration:none;">
+      <div class="card">
+        <span class="card-icon">🎮</span>
+        <h3>Gear Buying Guide</h3>
+        <p>Wheels, pedals, bases, and rigs — simplified. Budget to high end recommendations with pros and cons listed.</p>
+        <div style="margin-top:20px; color:var(--accent-gold); font-family:var(--mono); font-size:12px; letter-spacing:2px;">VIEW GUIDE →</div>
+      </div>
+    </a>
+    
+    <a href="track-driving.html" style="text-decoration:none;">
+      <div class="card">
+        <span class="card-icon">📐</span>
+        <h3>Driving Skills & Theory</h3>
+        <p>Racing lines, braking techniques, tyre management, and car control — master the fundamentals that separate fast drivers from the slow drivers.</p>
+        <div style="margin-top:20px; color:var(--accent-gold); font-family:var(--mono); font-size:12px; letter-spacing:2px;">START LEARNING →</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<div class="divider divider-gold"></div>
+
+<!-- more simracing information -->
+<section class="section">
+  <div class="two-col">
+    <div class="info-block">
+      <div class="section-label">Performance Training</div>
+      <h2 class="section-title">Real Track Skills.<br><span>Virtual Execution.</span></h2>
+      <p>Sim racing is no longer just a video game environment. The technology powering modern simulators — from high fidelity physics to laser-scanned track data profiles — means your skills translate immediately into real lap performance changes.</p>
+      <p>Every professional Formula 1 team uses simulation configurations to develop racing lines because on how accurate racing tracks are. Elite drivers start simulated rigs before ever driving the actual tracks.</p>
+      
+      <div class="highlight-box">
+        <p style="margin:0;"><strong>Pro Development Note:</strong> Consistency beats 1 fast lap in a race. Learning to be able to do consistent laps is what seperates pros.</p>
+      </div>
+    </div>
+    <div class="info-visual" style="width: 100%;">
+  <div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.1); background: #111;">
+    <iframe 
+      src="https://www.youtube.com/embed/WydFgytDGgQ?si=YAeSRf-fWDuaD6kq" 
+      title="YouTube video player" 
+      frameborder="0" 
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+      allowfullscreen 
+      style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+    </iframe>
+  </div>
+</div>
+  </div>
+</section>
+
+
+
+<!-- Responsive navigation -->
+<script>
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const navMenu = document.getElementById('nav-menu');
+
+  menuBtn.addEventListener('click', () => {
+    navMenu.classList.toggle('show');
+  });
+</script>
+
+</body>
+</html>

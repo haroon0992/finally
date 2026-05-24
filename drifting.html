@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drifting Basics — SimRacing Hub</title>
+  
+  <style>
+    /* ------------------------------------------ 
+       Css variables and reset
+       -------------------------------------*/
+    :root {
+      --bg-main: #050508;
+      --bg-secondary: #0d0e12;
+      --card-bg: #0d0e12;
+      --card-border: #1c1d24;
+      --accent-gold: #e2b857;
+      --accent-gold-hover: #f3cf7a;
+      --text-main: #ffffff;
+      --text-muted: #a0a5b5;
+      --mono: 'Courier New', Courier, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Segoe UI', Georgia, serif;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0 0 15px 0;
+      line-height: 1.2;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    p {
+      margin: 0 0 20px 0;
+      color: #ffffff;
+      font-size: 1.05rem;
+      opacity: 0.9;
+    }
+
+    a {
+      color: var(--accent-gold);
+      text-decoration: none;
+    }
+
+    /* ------------------------------------------
+       Floating navigationn bar
+         */
+    .nav-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+      z-index: 2000;
+    }
+
+    #main-nav {
+      width: 100%;
+      max-width: 1300px;
+      height: 65px;
+      background: rgba(13, 14, 18, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 30px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 1.5px;
+      text-decoration: none;
+    }
+
+    .nav-logo span {
+      color: var(--accent-gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links li a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+
+    .nav-links li a:hover {
+      color: var(--accent-gold);
+    }
+
+    .nav-links li a.active {
+      color: var(--accent-gold);
+    }
+
+    .nav-auth {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: #fff;
+    }
+
+    /* ------------------------------------------ 
+       Hero section
+       ------------------------------------------ */
+    .hero {
+      min-height: 80vh;
+      padding: 160px 40px 80px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background: linear-gradient(to right, rgba(5, 5, 8, 0.95) 30%, rgba(5, 5, 8, 0.4) 60%, rgba(5, 5, 8, 0.85) 100%),
+                  url('media/drift.png') center center/cover no-repeat;
+      background-color: #050508;
+    }
+
+    .hero-content {
+      max-width: 680px;
+      width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: left;
+    }
+
+    @media (min-width: 1200px) {
+      .hero-content {
+        max-width: 1200px;
+        padding-right: 500px;
+      }
+    }
+
+    .hero-eyebrow {
+      color: var(--accent-gold);
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      font-size: 0.85rem;
+      border-bottom: 1px solid rgba(226, 184, 87, 0.2);
+      display: inline-block;
+      padding-bottom: 4px;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin-bottom: 30px;
+      color: #ffffff;
+      font-family: Georgia, serif;
+    }
+
+    .hero-sub-text {
+      margin-bottom: 10px;
+    }
+
+    .hero-sub-text p {
+      margin-bottom: 18px;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      opacity: 0.9;
+    }
+
+    /* Index list in hero */
+    .hero-index {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero-index li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1rem;
+      color: #ffffff;
+      opacity: 0.85;
+      font-family: 'Segoe UI', Georgia, serif;
+    }
+
+    .hero-index li::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      flex-shrink: 0;
+    }
+
+    /* ------------------------------------------
+       Ccontent sections
+       ---------------------------------------------- */
+    .content-section {
+      max-width: 1000px;
+      margin: 80px auto;
+      padding: 0 40px;
+    }
+
+    .content-section h2 {
+      font-family: Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 24px;
+      letter-spacing: -0.5px;
+    }
+
+    .content-section h2 span {
+      color: var(--accent-gold);
+    }
+
+    .content-section p {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: #ffffff;
+      opacity: 0.9;
+      margin-bottom: 20px;
+      max-width: 820px;
+    }
+
+    /* ------------------------------------------
+        Video Box
+       ---------------------------------------- */
+    .video-box {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 480px;
+      position: relative;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      margin-bottom: 32px;
+    }
+
+    .video-box:hover {
+      border-color: rgba(226, 184, 87, 0.3);
+      box-shadow: 0 10px 40px rgba(226, 184, 87, 0.05);
+    }
+
+    .video-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(226, 184, 87, 0.03) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .video-box video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .video-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      opacity: 0.2;
+      text-align: center;
+      padding: 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .video-placeholder-icon {
+      font-size: 3.5rem;
+    }
+
+    .video-placeholder p {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin: 0;
+      opacity: 1;
+    }
+
+    /* ---------------------------------------
+       Section-dividers
+       ------------------------------------------ */
+    .divider {
+      height: 1px;
+      background: var(--card-border);
+      margin: 20px auto;
+      max-width: 1000px;
+    }
+
+    .divider-gold {
+      background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+      opacity: 0.25;
+    }
+
+    /* ------------------------------------------------
+       RESPONSIVE DESIGN
+       ---------------------------------------*/
+    @media (max-width: 900px) {
+      .nav-container {
+        padding: 10px;
+        position: fixed;
+      }
+
+      #main-nav {
+        border-radius: 25px;
+        padding: 0 20px;
+        height: 60px;
+        position: relative;
+      }
+
+      .nav-toggle {
+        display: flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #0d0e12;
+        border: 1px solid var(--card-border);
+        flex-direction: column;
+        padding: 25px;
+        text-align: center;
+        gap: 20px;
+        border-radius: 16px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+        z-index: 3000;
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .nav-auth {
+        display: none;
+      }
+
+      .hero {
+        padding: 120px 20px 60px;
+        background: linear-gradient(to bottom, rgba(5, 5, 8, 0.95) 40%, rgba(5, 5, 8, 0.6) 70%, rgba(5, 5, 8, 0.95) 100%),
+                    url('media/drift.png') center center/cover no-repeat !important;
+      }
+
+      .hero h1 {
+        font-size: 2.6rem;
+      }
+
+      .content-section {
+        padding: 0 20px;
+        margin: 50px auto;
+      }
+
+      .content-section h2 {
+        font-size: 1.6rem;
+      }
+
+      .video-box {
+        min-height: 240px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Ffloating pill navigation -->
+<div class="nav-container">
+  <nav id="main-nav">
+    <a href="home_page.html" class="nav-logo">
+      <span>SIMRACING</span> HUB
+    </a>
+
+    <ul class="nav-links" id="nav-menu">
+      <li><a href="games.html">Games</a></li>
+      <li><a href="sim-equipment.html">Sim Equipment</a></li>
+      <li><a href="track-driving.html">Track Driving</a></li>
+      <li><a href="drifting.html" class="active">Drifting</a></li>
+    </ul>
+
+    <div class="nav-auth"></div>
+
+    <button class="nav-toggle" id="mobile-menu-btn" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+</div>
+
+<!-- hero section -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Sim Racing Guide</div>
+    <h1>Drifting Basics</h1>
+    <div class="hero-sub-text">
+      <p>Drifting is an essential part of getting good car control. Assetto Corsa is the main game for this — its physics engine rewards smooth, deliberate inputs and punishes sloppy technique, making it the perfect classroom. We'll work through the following:</p>
+      <ul class="hero-index">
+        <li>Donut</li>
+        <li>Figure 8</li>
+        <li>Connecting It All Together</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Donut -->
+<section class="content-section">
+  <h2>Donut</h2>
+  <p>How to initiate a drift and do a donut. The donut is the first drill every drifter learns and for good reason — it isolates the single most important skill in drifting: throttle control. To initiate, get the car rolling slowly, crank the steering fully to one side, and apply enough throttle to break rear traction. The rear wheels spin and step out, and the car begins to rotate around the front axle in a circle.</p>
+  <p>Maintaining the donut is where the real learning begins. Too much throttle and the rear swings out faster than you can catch it, spinning you out. Too little and the rear grips back up, snapping the drift and stopping the rotation. You are constantly chasing a balance between enough wheel spin to keep sliding and enough control to keep the angle consistent. This is your first direct lesson in reading oversteer — feeling through the wheel and seat exactly how much slip the rear has, and learning to modulate the throttle to keep it exactly where you want it.</p>
+  <p>In Assetto Corsa, start with a rear-wheel-drive car with a moderate power output — something like an AE86 or an S13 — in an open carpark environment. Higher powered cars make the donut harder to control at first. Once you can hold a clean, round donut for several full rotations without correcting or spinning out, you have developed the throttle sensitivity and muscle memory needed to move on.</p>
+
+  <!-- VIDEO BOX 1 -->
+  <div class="video-box" id="video-box-1">
+    <video id="video-1" controls>
+      <source src="media/donut.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+  </div>
+</section>
+
+<div class="divider divider-gold"></div>
+
+<!-- fig8 -->
+<section class="content-section">
+  <h2>Figure 8</h2>
+  <p>What is a figure 8 and how to transition a drift with weight transfer and clutch kick. The figure 8 takes everything you learned in the donut and adds the hardest skill in drifting: the transition. Once you have completed a full donut in one direction, you must reverse the steering, shift your weight input, and carry the drift continuously into a donut in the opposite direction — without stopping, without gripping up, and without spinning out.</p>
+  <p>Weight transfer is the mechanism that makes the transition possible. As you unwind the steering and prepare to change direction, a brief lift of the throttle shifts weight forward and compresses the front suspension. This momentarily loads the front tyres and lightens the rear, allowing the car to pivot. The clutch kick — a sharp, snappy dip of the clutch pedal while maintaining throttle — sends a spike of torque to the rear wheels, breaking traction again in the new direction just as the weight shift sets the car up to accept it. The timing between the weight transfer and the clutch kick is everything: too early and the car understeers wide, too late and the rear snaps around faster than you can steer.</p>
+  <p>Practising the figure 8 relentlessly trains your hands and feet to work together instinctively. It builds the coordination required to steer, manage throttle and operate the clutch simultaneously under pressure — all while keeping a mental picture of where the car is going next. Most drivers who can cleanly link figure 8s for several minutes without breaking the drift are genuinely ready to take those skills onto a track layout.</p>
+
+  <!-- VIDEO BOX 2 -->
+  <div class="video-box" id="video-box-2">
+    <video id="video-2" controls>
+      <source src="media/fig8.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+  </div>
+</section>
+
+<div class="divider divider-gold"></div>
+
+<!-- Connecting It All Together -->
+<section class="content-section">
+  <h2>Connecting <span>It All Together</span></h2>
+  <p>Connecting it all together — now that you have learned how to maintain and initiate a drift from the donut, and how to transition your drift from the figure 8, we will be connecting it all together on a track. A real track layout introduces variables that the carpark never had: corners of different radii and speeds, elevation changes, barriers on both sides, and the need to link multiple corners in sequence without the drift dying or the car running out of road.</p>
+  <p>The approach to each corner begins before the braking zone. You set up wide, brake in a straight line, and initiate the drift at the turn-in point using whichever technique suits the corner — a clutch kick for a tight hairpin, a lift-off for a faster sweeper, or a handbrake for a very low speed entry. Once the rear is out you manage the angle with throttle exactly as you did in the donut, but now you have walls, apex kerbs and a corner exit to account for simultaneously.</p>
+  <p>Linking corners is where the figure 8 transitions translate directly. As one corner ends and another begins, you carry the energy of the existing drift through the transition, using weight transfer and a clutch kick to flip the angle to the new direction. The goal is to never fully grip up between corners — to carry a continuous, controlled slide from entry to exit across the entire track. When it clicks and the transitions start flowing naturally, corner to corner without breaking, that is the moment drifting stops being a series of individual techniques and becomes a single, connected skill. That feeling is what keeps drivers coming back to Assetto Corsa night after night.</p>
+
+  <!-- VIDEO BOX 3 -->
+  <div class="video-box" id="video-box-3">
+    <video id="video-3" controls>
+      <source src="media/final.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+  </div>
+</section>
+
+<!-- MOBILE NAV TOGGLE + VIDEO PLACEHOLDER SCRIPT -->
+<script>
+  // Nav toggle
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const navMenu = document.getElementById('nav-menu');
+  menuBtn.addEventListener('click', () => {
+    navMenu.classList.toggle('show');
+  });
+
+  
+
+</script>
+
+</body>
+</html>

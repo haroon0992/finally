@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Driving Fundamentals — SimRacing Hub</title>
+  
+  <style>
+    /* ------------------------------
+       css variables and reset
+       -------------------------- */
+    :root {
+      --bg-main: #050508;
+      --bg-secondary: #0d0e12;
+      --card-bg: #0d0e12;
+      --card-border: #1c1d24;
+      --accent-gold: #e2b857;
+      --accent-gold-hover: #f3cf7a;
+      --text-main: #ffffff;
+      --text-muted: #a0a5b5;
+      --mono: 'Courier New', Courier, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Segoe UI', Georgia, serif;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0 0 15px 0;
+      line-height: 1.2;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    p {
+      margin: 0 0 20px 0;
+      color: #ffffff;
+      font-size: 1.05rem;
+      opacity: 0.9;
+    }
+
+    a {
+      color: var(--accent-gold);
+      text-decoration: none;
+    }
+
+    /* ---------------------------------
+       floating navigation bar
+       ------------------------------- */
+    .nav-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+      z-index: 2000;
+    }
+
+    #main-nav {
+      width: 100%;
+      max-width: 1300px;
+      height: 65px;
+      background: rgba(13, 14, 18, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 30px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 1.5px;
+      text-decoration: none;
+    }
+
+    .nav-logo span {
+      color: var(--accent-gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links li a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+
+    .nav-links li a:hover {
+      color: var(--accent-gold);
+    }
+
+    .nav-links li a.active {
+      color: var(--accent-gold);
+    }
+
+    .nav-auth {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: #fff;
+    }
+
+    /* ---------------------------------
+       hero section
+       -------------------------------   */
+    .hero {
+      min-height: 80vh;
+      padding: 160px 40px 80px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background: linear-gradient(to right, rgba(5, 5, 8, 0.95) 30%, rgba(5, 5, 8, 0.4) 60%, rgba(5, 5, 8, 0.85) 100%),
+                  url('media/ruf.png') center center/cover no-repeat;
+      background-color: #050508;
+    }
+
+    .hero-content {
+      max-width: 680px;
+      width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: left;
+    }
+
+    @media (min-width: 1200px) {
+      .hero-content {
+        max-width: 1200px;
+        padding-right: 500px;
+      }
+    }
+
+    .hero-eyebrow {
+      color: var(--accent-gold);
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      font-size: 0.85rem;
+      border-bottom: 1px solid rgba(226, 184, 87, 0.2);
+      display: inline-block;
+      padding-bottom: 4px;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin-bottom: 30px;
+      color: #ffffff;
+      font-family: Georgia, serif;
+    }
+
+    .hero-sub-text {
+      margin-bottom: 10px;
+    }
+
+    .hero-sub-text p {
+      margin-bottom: 18px;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      opacity: 0.9;
+    }
+
+    /* Index list in hero */
+    .hero-index {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hero-index li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1rem;
+      color: #ffffff;
+      opacity: 0.85;
+      font-family: 'Segoe UI', Georgia, serif;
+    }
+
+    .hero-index li::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      flex-shrink: 0;
+    }
+
+    /* ---------------------------------
+       Content sections
+       -------------------------------   */
+    .content-section {
+      max-width: 1000px;
+      margin: 80px auto;
+      padding: 0 40px;
+    }
+
+    .content-section h2 {
+      font-family: Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 24px;
+      letter-spacing: -0.5px;
+    }
+
+    .content-section h2 span {
+      color: var(--accent-gold);
+    }
+
+    .content-section p {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: #ffffff;
+      opacity: 0.9;
+      margin-bottom: 20px;
+      max-width: 820px;
+    }
+
+    /* ---------------------------------
+       image boxes
+       -------------------------------   */
+    .image-box {
+      width: 100%;
+      height: 480px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      margin-bottom: 32px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .image-box:hover {
+      border-color: rgba(226, 184, 87, 0.3);
+      box-shadow: 0 10px 40px rgba(226, 184, 87, 0.05);
+    }
+
+    .image-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(226, 184, 87, 0.03) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .image-placeholder {
+      font-size: 3rem;
+      opacity: 0.15;
+    }
+
+    /* ---------------------------------
+       Vid sections
+       -------------------------------   */
+    .video-intro {
+      max-width: 1000px;
+      margin: 60px auto 8px;
+      padding: 0 40px;
+    }
+
+    .video-intro h2 {
+      font-family: Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+
+    .video-intro h2 span {
+      color: var(--accent-gold);
+    }
+
+    .video-intro p {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: #ffffff;
+      opacity: 0.9;
+      margin-bottom: 28px;
+      max-width: 820px;
+    }
+
+    .video-section {
+      max-width: 1000px;
+      margin: 0 auto 80px;
+      padding: 0 40px;
+    }
+
+    .video-box {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 480px;
+      position: relative;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .video-box:hover {
+      border-color: rgba(226, 184, 87, 0.3);
+      box-shadow: 0 10px 40px rgba(226, 184, 87, 0.05);
+    }
+
+    .video-box video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 14px;
+    }
+
+    .video-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      opacity: 0.2;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .video-placeholder-icon {
+      font-size: 3.5rem;
+    }
+
+    .video-placeholder p {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin: 0;
+      opacity: 1;
+    }
+
+    /* ---------------------------------
+       Section's divider
+       -------------------------------   */
+    .divider {
+      height: 1px;
+      background: var(--card-border);
+      margin: 20px auto;
+      max-width: 1000px;
+    }
+
+    .divider-gold {
+      background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+      opacity: 0.25;
+    }
+
+    /* ---------------------------------
+       RESPONSIVE DESIGN
+       -------------------------------   */
+    @media (max-width: 900px) {
+      .nav-container {
+        padding: 10px;
+        position: fixed;
+      }
+
+      #main-nav {
+        border-radius: 25px;
+        padding: 0 20px;
+        height: 60px;
+        position: relative;
+      }
+
+      .nav-toggle {
+        display: flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #0d0e12;
+        border: 1px solid var(--card-border);
+        flex-direction: column;
+        padding: 25px;
+        text-align: center;
+        gap: 20px;
+        border-radius: 16px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+        z-index: 3000;
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .nav-auth {
+        display: none;
+      }
+
+      .hero {
+        padding: 120px 20px 60px;
+        background: linear-gradient(to bottom, rgba(5, 5, 8, 0.95) 40%, rgba(5, 5, 8, 0.6) 70%, rgba(5, 5, 8, 0.95) 100%),
+                    url('media/iracing1.jpeg') center center/cover no-repeat !important;
+      }
+
+      .hero h1 {
+        font-size: 2.6rem;
+      }
+
+      .content-section {
+        padding: 0 20px;
+        margin: 50px auto;
+      }
+
+      .content-section h2 {
+        font-size: 1.6rem;
+      }
+
+      .image-box {
+        height: 240px;
+      }
+
+      .video-intro,
+      .video-section {
+        padding: 0 20px;
+      }
+
+      .video-box {
+        min-height: 240px;
+      }
+
+      .video-intro h2 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!--floating pill navigation-->
+<div class="nav-container">
+  <nav id="main-nav">
+    <a href="home_page.html" class="nav-logo">
+      <span>SIMRACING</span> HUB
+    </a>
+
+    <ul class="nav-links" id="nav-menu">
+      <li><a href="games.html">Games</a></li>
+      <li><a href="sim-equipment.html">Sim Equipment</a></li>
+      <li><a href="track-driving.html" class="active">Track Driving</a></li>
+      <li><a href="drifting.html">Drifting</a></li>
+    </ul>
+
+    <div class="nav-auth"></div>
+
+    <button class="nav-toggle" id="mobile-menu-btn" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+</div>
+
+<!-- hero section -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Sim Racing Guide</div>
+    <h1>Driving Fundamentals</h1>
+    <div class="hero-sub-text">
+      <p>Now that we know about what game and what equipment to choose, we will move onto the driving itself and a bit of the science behind it. We'll understand the following:</p>
+      <ul class="hero-index">
+        <li>Weight Transfer</li>
+        <li>Oversteer and Understeer</li>
+        <li>Ideal Line</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Weight Transfer-->
+<section class="content-section">
+  <h2>Weight Transfer</h2>
+  <div class="image-box" style="background-image: url('media/weighttransfer.png'); background-size: cover; background-position: center;">
+  </div>
+  <p>Weight transfer is one of the most fundamental concepts in motorsport and understanding it is the foundation of everything else in fast driving. Every time you accelerate, brake or turn, the weight of the car shifts — forward under braking, rearward under acceleration, and to the outside of a corner when turning. This movement of mass directly affects how much grip each tyre has at any given moment.</p>
+  <p>When you brake hard into a corner, the front tyres are loaded up with the weight of the car pressing down on them, giving them maximum grip for turning. The rear tyres, now relatively unloaded, have less grip available. Releasing the brakes too early removes that front load before you need it, while braking too deep into the corner upsets the balance and overloads the front beyond what it can handle.</p>
+  <p>Smooth, progressive inputs are the key to managing weight transfer well. Jerky steering, sudden braking or aggressive throttle applications cause the weight to shift violently, unsettling the car and reducing grip at all four corners simultaneously. The fastest drivers in the world are distinguished not just by their bravery, but by the exceptional smoothness and precision with which they transfer weight around the car.</p>
+</section>
+
+<div class="divider divider-gold"></div>
+
+<!-- Oversteer & Understeer->
+<section class="content-section">
+  <h2>Oversteer & Understeer</h2>
+ <div class="image-box" style="background-image: url('media/understeer.png'); background-size: cover; background-position: center;">
+</div>
+  </div>
+  <p>Understeer and oversteer describe the two ways a car can fail to follow the path the driver intends. Understeer — often called "pushing" or "ploughing" — occurs when the front tyres lose grip before the rears. The car continues travelling in a wider arc than the steering input demands, effectively refusing to turn in. It is the more common condition in road cars, as manufacturers deliberately tune for it since it is more predictable and easier for average drivers to manage.</p>
+  <p>Oversteer is the opposite: the rear tyres lose grip while the fronts maintain traction, causing the back of the car to step out and rotate around the front. In small, controlled doses this is what sim racers and racing drivers call rotation — a useful tool for pointing the car into a corner. In larger doses it becomes a slide, and if left unchecked, a spin. Catching oversteer requires quick, accurate opposite lock input with the steering — a skill that takes considerable time to develop reliably.</p>
+  <p>Both conditions are directly linked to weight transfer. Trailing throttle oversteer, for example, is caused by lifting off the accelerator mid-corner, which shifts weight forward and unloads the rear tyres. Understanding the relationship between your inputs, the resulting weight transfer, and whether the front or rear will lose grip first is what separates reactive drivers from truly fast, predictive ones.</p>
+</section>
+
+<div class="divider divider-gold"></div>
+
+<!-- IDEAL LINE -->
+<section class="content-section">
+  <h2>The Ideal Line</h2>
+  <div class="image-box" style="background-image: url('media/idealline.png'); background-size: cover; background-position: center;">
+</div>
+  </div>
+  <p>The ideal line — also called the racing line — is the path around a circuit that allows a car to travel at the highest possible average speed. It is not simply the shortest route, nor the most intuitive path a driver might naturally choose. The racing line is a calculated geometric solution that maximises corner radius, which in turn allows the driver to carry more speed and apply the throttle earlier.</p>
+  <p>The classic technique for a single corner is late apex: brake in a straight line on the outside of the track, turn in later than feels natural, clip the inside kerb at the latest possible point (the apex), and then track out to the full width of the track on exit while applying progressive throttle. Arriving at the apex late means the car is already beginning to straighten when the throttle is applied, allowing full acceleration sooner without the car running out of road.</p>
+  <p>On a real circuit, corners are rarely isolated — they form sequences, and the ideal line through one corner is often compromised in order to set up the correct line for the next, faster corner. A slow corner followed by a long straight demands sacrificing entry speed to nail the exit and maximise acceleration onto the straight. Learning to think not just about the corner you are in, but the corner ahead, is what transforms a competent sim racer into a genuinely fast one.</p>
+</section>
+
+<div class="divider divider-gold"></div>
+
+<!-- vid section -->
+<div class="video-intro">
+  <h2>Driving on the Limit</h2>
+  <p>To drive fast you have to put everything from the topics above onto the road. You need to manage weight transfer and drive on the ideal line, while keeping maximum load across all four tyres — that is called driving on the limit. It means extracting every last fraction of grip the tyres can offer without tipping over the edge into understeer or oversteer. The limit is not a fixed point — it changes constantly with tyre temperature, fuel load, track surface, weather, and how the car is set up. A driver who is truly on the limit is not simply going fast; they are reading every signal the car sends through the wheel, the pedals and the seat, and continuously adjusting their inputs to stay right at the edge of adhesion. This is the highest skill in motorsport, and in sim racing it is just as demanding. The advantage of the simulator is that you can explore that limit, exceed it, spin off, reset and immediately try again — learning in minutes what it might take seasons of real-world racing to understand.</p>
+  <p> below video is an example of driving on the limit. </p>
+
+</div>
+<div class="video-section">
+  <div class="video-box" id="video-box">
+  
+    <video id="main-video" controls>
+      <source src="media/video1.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+  </div>
+</div>
+
+<!-- MOBILE NAV TOGGLE SCRIPT -->
+<script>
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const navMenu = document.getElementById('nav-menu');
+
+  menuBtn.addEventListener('click', () => {
+    navMenu.classList.toggle('show');
+  });
+
+  // Show placeholder if no video source is set
+  
+  
+</script>
+
+</body>
+</html>

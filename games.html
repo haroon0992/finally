@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top Sim Racing Games — SimRacing Hub</title>
+  
+  <style>
+    /* =========================================
+       Css variables
+       ========================================= */
+    :root {
+      --bg-main: #050508;
+      --bg-secondary: #0d0e12;
+      --card-bg: #0d0e12;
+      --card-border: #1c1d24;
+      --accent-gold: #e2b857;
+      --accent-gold-hover: #f3cf7a;
+      --text-main: #ffffff;
+      --text-muted: #a0a5b5;
+      --mono: 'Courier New', Courier, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Segoe UI', Georgia, serif;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0 0 15px 0;
+      line-height: 1.2;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    p {
+      margin: 0 0 20px 0;
+      color: #ffffff;
+      font-size: 1.05rem;
+      opacity: 0.9;
+    }
+
+    a {
+      color: var(--accent-gold);
+      text-decoration: none;
+    }
+
+    /* ------------------------
+       navgation bar
+       ------------------------ */
+    .nav-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+      z-index: 2000;
+    }
+
+    #main-nav {
+      width: 100%;
+      max-width: 1300px;
+      height: 65px;
+      background: rgba(13, 14, 18, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 30px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 1.5px;
+      text-decoration: none;
+    }
+
+    .nav-logo span {
+      color: var(--accent-gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links li a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+
+    .nav-links li a:hover {
+      color: var(--accent-gold);
+    }
+
+    .nav-links li a.active {
+      color: var(--accent-gold);
+    }
+
+    /* Live Events Green Dot */
+    .live-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background-color: #22c55e;
+      border-radius: 50%;
+      margin-left: 6px;
+      box-shadow: 0 0 8px #22c55e;
+    }
+
+    .nav-auth {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: #fff;
+    }
+
+    /* -----------------------------------------
+       Hero section
+       ----------------------------------------*/
+    .hero {
+      min-height: 80vh;
+      padding: 160px 40px 80px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background: linear-gradient(to right, rgba(5, 5, 8, 0.95) 30%, rgba(5, 5, 8, 0.4) 60%, rgba(5, 5, 8, 0.85) 100%), 
+                   url('media/iracing1.jpeg') center center/cover no-repeat;
+      background-color: #050508;
+    }
+
+    .hero-content {
+      max-width: 680px;
+      width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: left;
+    }
+
+    @media (min-width: 1200px) {
+      .hero-content {
+        max-width: 1200px;
+        padding-right: 500px;
+      }
+    }
+
+    .hero-eyebrow {
+      color: var(--accent-gold);
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      font-size: 0.85rem;
+      border-bottom: 1px solid rgba(226, 184, 87, 0.2);
+      display: inline-block;
+      padding-bottom: 4px;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin-bottom: 30px;
+      color: #ffffff;
+      font-family: Georgia, serif;
+    }
+
+    .hero-sub-text {
+      margin-bottom: 40px;
+    }
+
+    .hero-sub-text p {
+      margin-bottom: 18px;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      opacity: 0.9;
+    }
+
+
+    /* --------------------------------------------
+       CONTENT SECTIONS
+       -------------------------------------------- */
+    .content-section {
+      max-width: 1000px;
+      margin: 80px auto;
+      padding: 0 40px;
+    }
+
+    .content-section h2 {
+      font-family: Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 24px;
+      letter-spacing: -0.5px;
+    }
+
+    .content-section h2 span {
+      color: var(--accent-gold);
+    }
+
+    /* Gold accent number label */
+    .game-number {
+      display: inline-block;
+      color: var(--accent-gold);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(226, 184, 87, 0.2);
+      padding-bottom: 4px;
+    }
+
+    .content-section p {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: #ffffff;
+      opacity: 0.9;
+      margin-bottom: 20px;
+      max-width: 820px;
+    }
+
+    /* ---------------------------------------
+       IMAGE BOXES
+       ------------------------------------ */
+    .image-box {
+      width: 100%;
+      height: 480px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      margin-bottom: 32px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .image-box:hover {
+      border-color: rgba(226, 184, 87, 0.3);
+      box-shadow: 0 10px 40px rgba(226, 184, 87, 0.05);
+    }
+
+    /* Subtle shimmer effect */
+    .image-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(226, 184, 87, 0.03) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .image-placeholder {
+      font-size: 3rem;
+      opacity: 0.15;
+    }
+
+    /* --------------------------------
+       SECTION DIVIDER
+       ---------------------------------*/
+    .divider {
+      height: 1px;
+      background: var(--card-border);
+      margin: 20px auto;
+      max-width: 1000px;
+    }
+
+    .divider-gold {
+      background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+      opacity: 0.25;
+    }
+
+    /* =----------------------------------
+       RESPONSIVE DESIGN
+       --------------------------------------- */
+    @media (max-width: 900px) {
+      .nav-container {
+        padding: 10px;
+        position: fixed;
+      }
+
+      #main-nav {
+        border-radius: 25px;
+        padding: 0 20px;
+        height: 60px;
+        position: relative;
+      }
+
+      /* Hamburger Toggle */
+      .nav-toggle {
+        display: flex;
+      }
+
+      /* Dropdown Menu */
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #0d0e12;
+        border: 1px solid var(--card-border);
+        flex-direction: column;
+        padding: 25px;
+        text-align: center;
+        gap: 20px;
+        border-radius: 16px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+        z-index: 3000;
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      /* Hide Desktop Auth */
+      .nav-auth {
+        display: none;
+      }
+
+      /* Hero Adjustments */
+      .hero {
+        padding: 120px 20px 60px;
+        background: linear-gradient(to bottom, rgba(5, 5, 8, 0.95) 40%, rgba(5, 5, 8, 0.6) 70%, rgba(5, 5, 8, 0.95) 100%), 
+                    url('media/iracing1.jpeg') center center/cover no-repeat !important;
+      }
+
+      .hero h1 {
+        font-size: 2.6rem;
+      }
+
+      .content-section {
+        padding: 0 20px;
+        margin: 50px auto;
+      }
+
+      .content-section h2 {
+        font-size: 1.6rem;
+      }
+
+      .image-box {
+        height: 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- floating bar nav -->
+<div class="nav-container">
+  <nav id="main-nav">
+    <a href="home_page.html" class="nav-logo">
+      <span>SIMRACING</span> HUB
+    </a>
+
+    <ul class="nav-links" id="nav-menu">
+      <li><a href="games.html" class="active">Games</a></li>
+      <li><a href="sim-equipment.html">Sim Equipment</a></li>
+      <li><a href="track-driving.html">Track Driving</a></li>
+      <li><a href="drifting.html">Drifting</a></li>
+    </ul>
+
+    <div class="nav-auth"></div>
+
+    <button class="nav-toggle" id="mobile-menu-btn" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+</div>
+
+<!-- hero section -->
+<section class="hero">
+  <div class="hero-content">
+
+    <div class="hero-eyebrow">Sim Racing Guide</div>
+    <h1>Top Sim Racing Games</h1>
+    <div class="hero-sub-text">
+      <p>In this guide we take a look at some of the sim racing games that you should pick up to race with first. We've included sim racing titles on all platforms including PC, Xbox and PS5.</p>
+    </div>
+    
+  </div>
+</section>
+
+<!-- game 1. ASSETTO CORSA EVO -->
+<section class="content-section">
+  <div class="game-number">NO. 1</div>
+  <h2>Assetto Corsa Evo - 7/10  ★★★☆☆</h2>
+  <div class="image-box"
+    style="background-image: url('media/assettocorsaevo.png'); background-size: cover; background-position: center;">
+  </div>
+  <p>Assetto Corsa Evo is finally starting to demonstrate the type of potential we anticipated more than a year ago.</p>
+  <p>Kunos Simulazioni's simulation sequel to Assetto Corsa has shown consistent yet unremarkable advancement throughout 2025, but concluded the year impressively — introducing the Ferrari SF-25 Formula 1 car (the first simulation globally to include a contemporary F1 car) along with numerous vehicles and circuits.</p>
+  <p>Its much-vaunted open-world mode has yet to appear, however, which could prove to be a turning point for its popularity. Further bug fixes and optimisation are definitely required too to make the most of the game's recently added Daily Racing Portal mode.</p>
+</section>
+
+<div class="divider divider-gold"></div>
+
+<!-- game 2. DIRT RALLY -->
+<section class="content-section">
+  <div class="game-number">NO. 2</div>
+  <h2>Dirt Rally 2.0 - 9/10 ★★★★☆</h2>
+  <div class="image-box" style="background-image: url('media/dirt rally.png');background-size: cover; background-position: center;"></div>
+    
+  </div>
+  <p>Dirt Rally 2.0 remains the gold standard for rally simulation on any platform, and it's not particularly close. Codemasters' relentless attention to surface physics — gravel giving way under acceleration, mud building on tyres.</p>
+  <p>You will need to rely on your instincts with the most immersive and truly focused off-road experience yet, including a new authentic handling model, tyre choice and surface degragation. Power your rally car through real-life off-road environments in New Zealand, Argentina, Spain, Poland, Australia and the USA, with only your co-driver and instincts to guide you.
+</p>
+  <p>DiRT Rally 2.0 dares you to carve your way through a selection of iconic rally locations from across the globe, in the most powerful off-road vehicles ever made, knowing that the smallest mistake could end your stage</p>
+</section>
+
+<div class="divider divider-gold"></div>
+
+<!-- game 3. ASSETTO CORSA -->
+<section class="content-section">
+  <div class="game-number">No. 03</div>
+  <h2>Assetto Corsa - 9/10 ★★★★☆</h2>
+  <div class="image-box"  style="background-image: url('media/assetto corsaa.png');background-size: cover; background-position: center;"></div>
+    
+  </div>
+  <p>Assetto Corsa features an advanced DirectX 11 graphics engine that recreates an immersive environment, dynamic lighthing and realistic materials and surfaces. The advanced physics engine is being designed to provide a very realistic driving experience, including features and aspects of real car</p>
+  <p>What keeps Assetto Corsa relevant in 2025 is the extraordinary modding community. Thousands of community built cars and laser-scanned circuits — many rivalling or surpassing official content in quality — are freely available, effectively giving the game an unlimited lifespan.</p>
+  <p>If you are new to sim racing and want a single title that teaches you real physics and real technique without breaking the bank, Assetto Corsa is the obvious starting point, while also being the most easily accessible and easy to use as well</p>
+</section>
+
+<div class="divider divider-gold"></div>
+
+<!-- game 4. iRACING -->
+<section class="content-section">
+  <div class="game-number">No. 04</div>
+  <h2>iRacing - 83% - ★★★★☆</h2>
+  <div class="image-box" style="background-image: url('media/iracing.png');background-size: cover; background-position: center;"></div>
+    
+  </div>
+  <p>iRacing is the closest thing sim racing has to a professional sport. Running on a subscription model, it operates as a fully structured online racing service with an official licence progression system, safety ratings, and sanctioned series that mirror real-world motorsport disciplines </p>
+  <p>ultimate place to go racing online. From NASCAR, to World of Outlaws, Aussie Supercars to sports cars and Grand Prix racing, iRacing has it all. All you need is a computer, a gaming wheel or game pad that simply plugs into the USB port of your computer and an Internet connection. iRacing centrally organizes all of the racing for you with over 150 cars and tracks.</p>
+  <p>The cost of entry is higher than most titles . it has the best simulation physics, most detailed tyre models, dynamic track changes and many more, which makes it the best simulator for professionals.</p>
+</section>
+
+<!-- Mobile toggle script-->
+<script>
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const navMenu = document.getElementById('nav-menu');
+
+  menuBtn.addEventListener('click', () => {
+    navMenu.classList.toggle('show');
+  });
+</script>
+
+</body>
+</html>
